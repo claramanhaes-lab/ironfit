@@ -1,0 +1,13 @@
+{
+  "name": "ironfit-academia",
+  "version": "1.0.0",
+  "description": "Sistema de gerenciamento de treinos da IronFit Academia",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2"
+  }
+}

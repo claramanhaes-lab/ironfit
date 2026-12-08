@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+<h2>Detalhes do Treino</h2>
+
+<article class="treino detalhe">
+  <h3><%= tarefa.titulo %></h3>
+  <p class="status">
+    Status:
+    <% if (tarefa.concluida) { %>
+      <span class="tag">✔ Concluído</span>
+    <% } else { %>
+      <span class="tag pendente">Em aberto</span>
+    <% } %>
+  </p>
+  <p class="descricao"><%= tarefa.descricao || 'Sem descrição' %></p>
+  <div class="treino-acoes">
+    <form action="/treinos/<%= tarefa.id %>/concluir" method="POST">
+      <button type="submit" class="btn btn-pequeno">
+        <%= tarefa.concluida ? '↩ Reabrir' : '✔ Concluir' %>
+      </button>
+    </form>
+    <a href="/treinos/<%= tarefa.id %>/editar" class="btn btn-pequeno btn-editar">✏ Editar</a>
+    <a href="/treinos" class="btn btn-pequeno">← Voltar</a>
+  </div>
+</article>
+
+<%- include('partials/footer') %>

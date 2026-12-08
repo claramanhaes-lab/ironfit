@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+
+<h2>Cadastrar Novo Treino</h2>
+
+<form action="/treinos" method="POST" class="formulario">
+  <label for="titulo">Título do treino *</label>
+  <input type="text" id="titulo" name="titulo" placeholder="Ex: Treino de Peito e Tríceps" required>
+
+  <label for="descricao">Descrição</label>
+  <textarea id="descricao" name="descricao" rows="4"
+    placeholder="Ex: Supino reto 4x12, cruxifixo 3x12, paralelas 3x10..."></textarea>
+
+  <div class="botoes">
+    <button type="submit" class="btn btn-primario">Cadastrar</button>
+    <a href="/treinos" class="btn">Cancelar</a>
+  </div>
+</form>
+
+<%- include('partials/footer') %>

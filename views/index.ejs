@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<section class="acoes">
+  <a href="/treinos/novo" class="btn btn-primario">+ Novo Treino</a>
+  <span class="resumo">
+    <%= tarefas.filter(t => t.concluida).length %> de <%= tarefas.length %> concluídos
+  </span>
+</section>
+
+<% if (tarefas.length === 0) { %>
+  <div class="vazio">
+    <h2>Nenhum treino cadastrado</h2>
+    <p>Clique em "Novo Treino" para montar o primeiro treino da galera!</p>
+  </div>
+<% } else { %>
+  <div class="lista-treinos">
+    <% tarefas.forEach(function(tarefa) { %>
+      <article class="treino <%= tarefa.concluida ? 'concluido' : '' %>">
+        <div class="treino-info">
+          <h3>
+            <a href="/treinos/<%= tarefa.id %>"><%= tarefa.titulo %></a>
+            <% if (tarefa.concluida) { %>
+              <span class="tag">✔ Concluído</span>
+            <% } else { %>
+              <span class="tag pendente">Em aberto</span>
+            <% } %>
+          </h3>
+          <p><%= tarefa.descricao || 'Sem descrição' %></p>
+        </div>
+        <div class="treino-acoes">
+          <form action="/treinos/<%= tarefa.id %>/concluir" method="POST">
+            <button type="submit" class="btn btn-pequeno">
+              <%= tarefa.concluida ? '↩ Reabrir' : '✔ Concluir' %>
+            </button>
+          </form>
+          <a href="/treinos/<%= tarefa.id %>/editar" class="btn btn-pequeno btn-editar">✏ Editar</a>
+          <form action="/treinos/<%= tarefa.id %>/excluir" method="POST"
+                onsubmit="return confirm('Excluir este treino?');">
+            <button type="submit" class="btn btn-pequeno btn-excluir">🗑 Excluir</button>
+          </form>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

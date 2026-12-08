@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+<h2>Editar Treino</h2>
+
+<form action="/treinos/<%= tarefa.id %>" method="POST" class="formulario">
+  <label for="titulo">Título do treino *</label>
+  <input type="text" id="titulo" name="titulo" value="<%= tarefa.titulo %>" required>
+
+  <label for="descricao">Descrição</label>
+  <textarea id="descricao" name="descricao" rows="4"><%= tarefa.descricao %></textarea>
+
+  <label class="check">
+    <input type="checkbox" name="concluida" <%= tarefa.concluida ? 'checked' : '' %>>
+    Treino concluído
+  </label>
+
+  <div class="botoes">
+    <button type="submit" class="btn btn-primario">Salvar</button>
+    <a href="/treinos" class="btn">Cancelar</a>
+  </div>
+</form>
+
+<%- include('partials/footer') %>
